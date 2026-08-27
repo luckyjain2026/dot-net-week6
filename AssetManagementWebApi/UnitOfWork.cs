@@ -1,5 +1,5 @@
 ﻿using AssetManagementWebApi.DataContext;
-using AssetManagementWebApi.Repositories;
+using AssetManagementWebApi.Interfaces;
 
 namespace AssetManagementWebApi
 {
@@ -13,8 +13,7 @@ namespace AssetManagementWebApi
 
         public IAssetRequestRepository AssetRequests { get; }
 
-        public UnitOfWork(
-            AssetDbContext context,
+        public UnitOfWork(AssetDbContext context,
             IAssetRepository assets,
             IUserRepository users,
             IAssetRequestRepository assetRequests)

@@ -1,6 +1,6 @@
 ﻿using AssetManagementWebApi.Models;
 
-namespace AssetManagementWebApi.Repositories
+namespace AssetManagementWebApi.Interfaces
 {
     public interface IAssetRequestRepository
     {
@@ -10,9 +10,12 @@ namespace AssetManagementWebApi.Repositories
 
         Task<IEnumerable<AssetRequest>> GetByUserIdAsync(int userId);
 
+        Task<IEnumerable<AssetRequest>> GetPendingRequestsAsync();
+
         Task AddAsync(AssetRequest request);
 
         void Update(AssetRequest request);
+
         Task<AssetRequest?> GetPendingRequestAsync(int assetId, int userId);
     }
 }

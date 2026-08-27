@@ -1,6 +1,7 @@
 ﻿using AssetManagementWebApi.Dto;
 using AssetManagementSystem.Enums;
-
+using AssetManagementWebApi.Interfaces;
+using AssetManagementWebApi.Constants;
 namespace AssetManagementWebApi.Services
 {
     public class AssignmentService : IAssignmentService
@@ -12,18 +13,17 @@ namespace AssetManagementWebApi.Services
         }
 
         // Assign an asset
-        public async Task<bool> AssignAssetAsync(int assetId, AssignAssetDto dto)
+        public async Task  AssignAssetAsync(int assetId, AssignAssetDto dto)
         {
             // 1. Check asset exists
             var asset = await _unitOfWork.Assets.GetByIdAsync(assetId);
-
             if (asset == null)
-                return false;
+                throw new KeyNotFoundException(Constant.AssetNotFound);
 
             // 2. Check user exists
             var user = await _unitOfWork.Users.GetByIdAsync(dto.UserId);
             if (user == null)
-                return false;
+                throw new KeyNotFoundException(Constant.UserNotFound);
             // 3. Assign asset to user
             asset.AssignedToId = dto.UserId;
 
@@ -35,18 +35,16 @@ namespace AssetManagementWebApi.Services
 
             // 6. Save changes
             await _unitOfWork.SaveChangesAsync();
-            return true;
         }
 
         // Unassign an asset
-        public async Task<bool> UnassignAssetAsync(int assetId)
+        public async Task UnassignAssetAsync(int assetId)
         {
             // 1. Check asset exists
             var asset = await _unitOfWork.Assets.GetByIdAsync(assetId);
 
             if (asset == null)
-                return false;
-
+                throw new KeyNotFoundException(Constant.AssetNotFound);
             // 2. Remove assigned user
             asset.AssignedToId = null;
 
@@ -58,8 +56,6 @@ namespace AssetManagementWebApi.Services
 
             // 5. Save changes
             await _unitOfWork.SaveChangesAsync();
-
-            return true;
         }
     }
 }

@@ -1,7 +1,8 @@
 ﻿using AssetManagementSystem.Enums;
 using AssetManagementWebApi.Dto;
+using AssetManagementWebApi.Interfaces;
 using AssetManagementWebApi.Models;
-
+using AssetManagementWebApi.Constants;
 namespace AssetManagementWebApi.Services
 {
     public class AssetService : IAssetService
@@ -16,7 +17,6 @@ namespace AssetManagementWebApi.Services
         public async Task<IEnumerable<AssetResponseDto>> GetAllAssetsAsync()
         {
             var assets = await _unitOfWork.Assets.GetAllAsync();
-
             return assets.Select(MapToDto);
         }
 
@@ -34,7 +34,7 @@ namespace AssetManagementWebApi.Services
         {
             var asset = await _unitOfWork.Assets.GetByIdAsync(id);
             if (asset == null)
-                return null;
+                throw new KeyNotFoundException(Constant.AssetNotFound);
             return MapToDto(asset);
         }
 
@@ -90,7 +90,7 @@ namespace AssetManagementWebApi.Services
             }
             else
             {
-                throw new ArgumentException("Invalid asset type.");
+                throw new ArgumentException(Constant.InvalidAssetType);
             }
 
             await _unitOfWork.Assets.AddAsync(asset);
@@ -100,11 +100,11 @@ namespace AssetManagementWebApi.Services
 
 
         // 6. Update asset
-        public async Task<bool> UpdateAssetAsync(int id, UpdateAssetDto dto)
+        public async Task UpdateAssetAsync(int id, UpdateAssetDto dto)
         {
             var asset = await _unitOfWork.Assets.GetByIdAsync(id);
             if (asset == null)
-                return false;
+                throw new KeyNotFoundException(Constant.AssetNotFound);
 
             asset.Name = dto.Name;
             asset.SerialNumber = dto.SerialNumber;
@@ -129,24 +129,22 @@ namespace AssetManagementWebApi.Services
 
             _unitOfWork.Assets.Update(asset);
             await _unitOfWork.SaveChangesAsync();
-            return true;
         }
 
 
         // 7. Delete asset
-        public async Task<string> DeleteAssetAsync(int id)
+        public async Task DeleteAssetAsync(int id)
         {
             var asset = await _unitOfWork.Assets.GetByIdAsync(id);
 
             if (asset == null)
-                return "NotFound";
+                throw new KeyNotFoundException(Constant.AssetNotFound);
 
             if (asset.AssignedToId != null)
-                return "Assigned";
+                throw new InvalidOperationException(Constant.AssignedAssetCannotBeDeleted);
 
             _unitOfWork.Assets.Delete(asset);
             await _unitOfWork.SaveChangesAsync();
-            return "Deleted";
         }
 
 
@@ -160,10 +158,7 @@ namespace AssetManagementWebApi.Services
                 Name = asset.Name,
                 AssetType = asset.AssetType,
                 Status = asset.Status,
-
-                AssignedTo = asset.AssignedTo == null
-                    ? null
-                    : new UserResponseDto
+                AssignedTo = asset.AssignedTo == null? null: new UserResponseDto
                     {
                         Id = asset.AssignedTo.Id,
                         Name = asset.AssignedTo.Name,

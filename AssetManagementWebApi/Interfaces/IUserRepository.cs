@@ -1,6 +1,6 @@
 ﻿using AssetManagementWebApi.Models;
 
-namespace AssetManagementWebApi.Repositories
+namespace AssetManagementWebApi.Interfaces
 {
     public interface IUserRepository
     {
@@ -9,5 +9,7 @@ namespace AssetManagementWebApi.Repositories
         Task<IEnumerable<User>> GetAllAsync();
 
         Task AddAsync(User user);
+        Task<User?> GetByEmailAsync(string email);
+
     }
 }

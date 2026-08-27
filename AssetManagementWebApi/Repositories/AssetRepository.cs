@@ -2,13 +2,13 @@
 using AssetManagementWebApi.Models;
 using AssetManagementSystem.Enums;
 using Microsoft.EntityFrameworkCore;
+using AssetManagementWebApi.Interfaces;
 
 namespace AssetManagementWebApi.Repositories
 {
     public class AssetRepository : IAssetRepository
     {
         private readonly AssetDbContext _context;
-
         public AssetRepository(AssetDbContext context)
         {
             _context = context;
@@ -17,9 +17,7 @@ namespace AssetManagementWebApi.Repositories
         // Get all assets
         public async Task<IEnumerable<Asset>> GetAllAsync()
         {
-            return await _context.Assets
-                .Include(a => a.AssignedTo)
-                .ToListAsync();
+            return await _context.Assets.Include(a => a.AssignedTo).ToListAsync();
         }
 
         // Get only available assets
@@ -34,9 +32,7 @@ namespace AssetManagementWebApi.Repositories
         // Get asset by ID
         public async Task<Asset?> GetByIdAsync(int id)
         {
-            return await _context.Assets
-                .Include(a => a.AssignedTo)
-                .FirstOrDefaultAsync(a => a.Id == id);
+            return await _context.Assets.Include(a => a.AssignedTo).FirstOrDefaultAsync(a => a.Id == id);
         }
         // Search asset
         public async Task<IEnumerable<Asset>> SearchAsync(string search)

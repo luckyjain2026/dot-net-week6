@@ -1,12 +1,14 @@
 ﻿using AssetManagementWebApi.Dto;
+using AssetManagementWebApi.Interfaces;
 using AssetManagementWebApi.Models;
-using AssetManagementWebApi.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
+using AssetManagementWebApi.Constants;
 namespace AssetManagementWebApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class AssetController : ControllerBase
     {
         private readonly IAssetService _assetService;
@@ -36,9 +38,6 @@ namespace AssetManagementWebApi.Controllers
         public async Task<IActionResult> GetById(int id)
         {
             var asset = await _assetService.GetAssetByIdAsync(id);
-            if (asset == null)
-                return NotFound("Asset not found.");
-
             return Ok(asset);
         }
 
@@ -47,7 +46,7 @@ namespace AssetManagementWebApi.Controllers
         public async Task<IActionResult> Search([FromQuery] string search)
         {
             if (string.IsNullOrWhiteSpace(search))
-                return BadRequest("Search value is required.");
+                return BadRequest(Constant.SearchRequired);
 
             var assets = await _assetService.SearchAssetAsync(search);
             return Ok(assets);
@@ -55,6 +54,7 @@ namespace AssetManagementWebApi.Controllers
 
         // POST: api/Asset
         [HttpPost]
+        [Authorize(Roles = Constant.Admin)]
         public async Task<IActionResult> Create(CreateAssetDto dto)
         {
             var asset = await _assetService.CreateAssetAsync(dto);
@@ -63,30 +63,23 @@ namespace AssetManagementWebApi.Controllers
 
         // PUT: api/Asset/5
         [HttpPut("{id}")]
+
+        [Authorize(Roles = Constant.Admin)]
         public async Task<IActionResult> Update(int id, UpdateAssetDto dto)
         {
-            var result = await _assetService.UpdateAssetAsync(id, dto);
-            if (!result)
-                return NotFound("Asset not found.");
-
-            return Ok("Asset updated successfully.");
+             await _assetService.UpdateAssetAsync(id, dto);
+            return Ok(Constant.AssetUpdated);
         }
 
         // DELETE: api/Asset/5
         [HttpDelete("{id:int}")]
+
+        [Authorize(Roles = Constant.Admin)]
         public async Task<IActionResult> Delete(int id)
         {
             if (id <= 0)
-                return BadRequest("Invalid asset ID.");
-
-            var result = await _assetService.DeleteAssetAsync(id);
-
-            if (result == "NotFound")
-                return NotFound("Asset not found.");
-
-            if (result == "Assigned")
-                return Conflict("Asset is currently assigned and cannot be deleted.");
-
+                return BadRequest(Constant.InvalidAssetId);
+             await _assetService.DeleteAssetAsync(id);
             return NoContent();
         }
     }

@@ -8,7 +8,6 @@ namespace AssetManagementWebApi.DataContext
         public AssetDbContext(DbContextOptions<AssetDbContext> options) : base(options)
         {
         }
-
         public DbSet<Asset> Assets { get; set; }
         public DbSet<Book> Books { get; set; }
         public DbSet<Hardware> Hardwares { get; set; }

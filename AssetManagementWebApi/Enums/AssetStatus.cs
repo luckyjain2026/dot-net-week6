@@ -4,4 +4,4 @@
     {
         Available, Assigned
     }
-}
+} 
