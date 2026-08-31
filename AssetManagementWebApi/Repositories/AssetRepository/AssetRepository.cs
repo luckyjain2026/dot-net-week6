@@ -2,9 +2,8 @@
 using AssetManagementWebApi.Models;
 using AssetManagementSystem.Enums;
 using Microsoft.EntityFrameworkCore;
-using AssetManagementWebApi.Interfaces;
 
-namespace AssetManagementWebApi.Repositories
+namespace AssetManagementWebApi.Repositories.AssetRepository
 {
     public class AssetRepository : IAssetRepository
     {

@@ -1,10 +1,9 @@
 ﻿using AssetManagementSystem.Enums;
 using AssetManagementWebApi.DataContext;
-using AssetManagementWebApi.Interfaces;
 using AssetManagementWebApi.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace AssetManagementWebApi.Repositories
+namespace AssetManagementWebApi.Repositories.AssetRequestRepository
 {
     public class AssetRequestRepository : IAssetRequestRepository
     {

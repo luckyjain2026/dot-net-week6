@@ -1,53 +1,25 @@
-using AssetManagementWebApi;
 using AssetManagementWebApi.DataContext;
-using AssetManagementWebApi.Interfaces;
-using AssetManagementWebApi.Repositories;
-using AssetManagementWebApi.Services;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
-using Scalar.AspNetCore;
+using AssetManagementWebApi.Extensions;
 using AssetManagementWebApi.Middleware;
-
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services
+// Controllers
 builder.Services.AddControllers();
 
+// OpenAPI
 builder.Services.AddOpenApi();
 
-// DbContext
-builder.Services.AddDbContext<AssetDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Database
+builder.Services.AddDatabase(builder.Configuration);
 
-// Repositories
-builder.Services.AddScoped<IAssetRepository, AssetRepository>();
-builder.Services.AddScoped<IUserRepository, UserRepository>();
-builder.Services.AddScoped<IAssetRequestRepository, AssetRequestRepository>();
+// Repositories + Services + UnitOfWork
+builder.Services.AddApplicationServices();
 
-// UnitOfWork
-builder.Services.AddScoped<UnitOfWork>();
+// JWT Authentication
+builder.Services.AddJwtAuthentication(builder.Configuration);
 
-// Services
-builder.Services.AddScoped<IAssetService, AssetService>();
-builder.Services.AddScoped<IAssignmentService, AssignmentService>();
-builder.Services.AddScoped<IRequestService, RequestService>();
-builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-
-            ValidIssuer = builder.Configuration["AppSettings:Issuer"],
-            ValidAudience = builder.Configuration["AppSettings:Audience"],
-            IssuerSigningKey =  new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["AppSettings:Token"]!))
-        };
-    });
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -55,9 +27,14 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
-app.UseMiddleware<ExceptionMiddleware>();
+
+app.UseMiddleware<ExceptionHandler>();
+
 app.UseHttpsRedirection();
+
 app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
+
 app.Run();

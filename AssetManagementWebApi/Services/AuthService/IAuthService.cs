@@ -1,6 +1,6 @@
 ﻿using AssetManagementWebApi.Dto;
 
-namespace AssetManagementWebApi.Interfaces
+namespace AssetManagementWebApi.Services.AuthService
 {
     public interface IAuthService
     {

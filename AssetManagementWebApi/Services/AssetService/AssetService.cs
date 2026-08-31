@@ -1,14 +1,14 @@
 ﻿using AssetManagementSystem.Enums;
-using AssetManagementWebApi.Dto;
-using AssetManagementWebApi.Interfaces;
-using AssetManagementWebApi.Models;
 using AssetManagementWebApi.Constants;
-namespace AssetManagementWebApi.Services
+using AssetManagementWebApi.DataAccess;
+using AssetManagementWebApi.Dto;
+using AssetManagementWebApi.Models;
+namespace AssetManagementWebApi.Services.AssetService
 {
     public class AssetService : IAssetService
     {
-        private readonly UnitOfWork _unitOfWork;
-        public AssetService(UnitOfWork unitOfWork)
+        private readonly IUnitOfWork _unitOfWork;
+        public AssetService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }

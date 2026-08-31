@@ -1,5 +1,5 @@
 ﻿using AssetManagementWebApi.Dto;
-namespace AssetManagementWebApi.Interfaces
+namespace AssetManagementWebApi.Services.AssignmentService
 {
     public interface IAssignmentService
     {

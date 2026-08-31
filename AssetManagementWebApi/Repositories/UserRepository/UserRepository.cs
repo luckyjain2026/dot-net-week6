@@ -1,9 +1,8 @@
 ﻿using AssetManagementWebApi.DataContext;
-using AssetManagementWebApi.Interfaces;
 using AssetManagementWebApi.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace AssetManagementWebApi.Repositories
+namespace AssetManagementWebApi.Repositories.UserRepository
 {
     public class UserRepository : IUserRepository
     {

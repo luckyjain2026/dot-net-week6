@@ -1,6 +1,6 @@
 ﻿using AssetManagementWebApi.Models;
 
-namespace AssetManagementWebApi.Interfaces
+namespace AssetManagementWebApi.Repositories.AssetRepository
 {
     public interface IAssetRepository
     {

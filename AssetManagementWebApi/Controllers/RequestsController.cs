@@ -1,11 +1,14 @@
 ﻿using AssetManagementWebApi.Dto;
-using AssetManagementWebApi.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using AssetManagementWebApi.Constants;
+using AssetManagementWebApi.Services.RequestService;
 namespace AssetManagementWebApi.Controllers
 {
+    /// <summary>
+    /// Handles HTTP requests related to asset requests.
+    /// </summary>
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
@@ -18,8 +21,13 @@ namespace AssetManagementWebApi.Controllers
         }
 
 
-        // POST: api/AssetRequests
-        // Employee requests an asset
+        /// <summary>
+        /// Allows an employee to request an asset.
+        /// </summary>
+        /// <param name="dto">
+        /// The asset request details.
+        /// </param>
+        /// <returns> A 201 Created response when the asset request is successfully created. </returns>
         [HttpPost]
         [Authorize(Roles = Constant.Employee)]
         public async Task<IActionResult> RequestAsset([FromBody] RequestAssetDto dto)
@@ -35,11 +43,13 @@ namespace AssetManagementWebApi.Controllers
         }
 
 
-        // GET: api/AssetRequests/my
-        // Employee sees own requests
+        /// <summary>
+        /// Retrieves all asset requests made by the currently authenticated employee.
+        /// </summary>
+        /// <returns> A list of asset requests belonging to the current employee </returns>
         [HttpGet("my")]
         [Authorize(Roles = Constant.Employee)]
-        public async Task<IActionResult> GetMyRequests()
+        public async Task<IActionResult> GetMyAssetRequests()
         {
             var userIdClaim =  User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -51,11 +61,13 @@ namespace AssetManagementWebApi.Controllers
         }
 
 
-        // GET: api/AssetRequests/pending
-        // Admin sees pending requests
+        /// <summary>
+        /// Retrieves all pending asset requests.
+        /// </summary>
+        /// <returns> A list of pending asset requests. </returns>
         [HttpGet("pending")]
         [Authorize(Roles = Constant.Admin)]
-        public async Task<IActionResult> GetPendingRequests()
+        public async Task<IActionResult> GetPendingAssetRequests()
         {
             var requests =  await _requestService.GetPendingRequestsAsync();
 
@@ -63,11 +75,16 @@ namespace AssetManagementWebApi.Controllers
         }
 
 
-        // PUT: api/AssetRequests/{requestId}/approve
-        // Admin approves request
+        /// <summary>
+        /// Approves an asset request and assigns the requested asset.
+        /// </summary>
+        /// <param name="requestId">
+        /// The ID of the asset request to approve.
+        /// </param>
+        /// <returns>A confirmation message when the request is successfully approved. </returns>
         [HttpPut("{requestId}/approve")]
         [Authorize(Roles = Constant.Admin)]
-        public async Task<IActionResult> ApproveRequest(int requestId)
+        public async Task<IActionResult> ApproveAssetRequest(int requestId)
         {
             if (requestId <= 0)
                 return BadRequest(Constant.InvalidRequestId);
@@ -76,11 +93,16 @@ namespace AssetManagementWebApi.Controllers
         }
 
 
-        // PUT: api/AssetRequests/{requestId}/reject
-        // Admin rejects request
+        /// <summary>
+        /// Rejects an asset request.
+        /// </summary>
+        /// <param name="requestId">
+        /// The ID of the asset request to reject.
+        /// </param>
+        /// <returns>A confirmation message when the request is successfully rejected. </returns>
         [HttpPut("{requestId}/reject")]
         [Authorize(Roles = Constant.Admin)]
-        public async Task<IActionResult> RejectRequest(int requestId)
+        public async Task<IActionResult> RejectAssetRequest(int requestId)
         {
             if (requestId <= 0)
                 return BadRequest(Constant.InvalidRequestId);

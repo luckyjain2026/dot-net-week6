@@ -1,7 +1,7 @@
 ﻿using AssetManagementWebApi.Dto;
 using AssetManagementWebApi.Models;
 
-namespace AssetManagementWebApi.Interfaces
+namespace AssetManagementWebApi.Services.AssetService
 {
     public interface IAssetService
     {

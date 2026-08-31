@@ -2,8 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 
 namespace AssetManagementWebApi.DataContext
+
 {
-    public class AssetDbContext : DbContext
+    public class AssetDbContext : DbContext, IAssetDbContext
     {
         public AssetDbContext(DbContextOptions<AssetDbContext> options) : base(options)
         {
@@ -15,4 +16,4 @@ namespace AssetManagementWebApi.DataContext
         public DbSet<User> Users { get; set; }
         public DbSet<AssetRequest> AssetRequests { get; set; }
     }
-}
+} 

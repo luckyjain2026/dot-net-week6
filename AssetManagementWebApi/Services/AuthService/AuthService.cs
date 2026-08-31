@@ -1,7 +1,6 @@
 ﻿using AssetManagementSystem.Enums;
 using AssetManagementWebApi.Dto;
 using AssetManagementWebApi.Enums;
-using AssetManagementWebApi.Interfaces;
 using AssetManagementWebApi.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
@@ -10,13 +9,14 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using AssetManagementWebApi.Constants;
-namespace AssetManagementWebApi.Services
+using AssetManagementWebApi.DataAccess;
+namespace AssetManagementWebApi.Services.AuthService
 {
     public class AuthService : IAuthService 
     {
-        private readonly UnitOfWork _unitOfWork;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IConfiguration _configuration;
-        public AuthService(UnitOfWork unitOfWork, IConfiguration configuration)
+        public AuthService(IUnitOfWork unitOfWork, IConfiguration configuration)
         {
             _unitOfWork = unitOfWork;
             _configuration = configuration;

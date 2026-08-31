@@ -1,13 +1,13 @@
-﻿using AssetManagementWebApi.Dto;
-using AssetManagementSystem.Enums;
-using AssetManagementWebApi.Interfaces;
+﻿using AssetManagementSystem.Enums;
 using AssetManagementWebApi.Constants;
-namespace AssetManagementWebApi.Services
+using AssetManagementWebApi.DataAccess;
+using AssetManagementWebApi.Dto;
+namespace AssetManagementWebApi.Services.AssignmentService
 {
     public class AssignmentService : IAssignmentService
     {
-        private readonly UnitOfWork _unitOfWork;
-        public AssignmentService(UnitOfWork unitOfWork)
+        private readonly IUnitOfWork _unitOfWork;
+        public AssignmentService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
